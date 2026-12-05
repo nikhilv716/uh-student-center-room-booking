@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#781836">
+  <title>My bookings | UH Student Center</title>
+  <link rel="icon" href="assets/uh-tab-clear.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/api.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/my-bookings.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="UH Student Center home">
+        <img class="brand-emblem" src="assets/uh-emblem.png" alt="">
+        <span class="brand-type"><span class="university">University of Houston</span><strong>Student Center</strong></span>
+      </a>
+      <nav class="navbar" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="booking.html">Book a Room</a>
+        <a href="my-bookings.html" aria-current="page">My Bookings</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <header class="page-heading heading-with-action">
+      <div><h1>My bookings</h1><p>View, edit, or cancel reservations on the shared Student Center schedule.</p></div>
+      <a class="btn btn-primary" href="booking.html">Book a room <span aria-hidden="true">→</span></a>
+    </header>
+    <p id="bookings-status" class="notice" role="status" aria-live="polite" tabindex="-1"></p>
+    <div id="bookings-list" class="booking-list"><p class="placeholder" role="status">Loading bookings…</p></div>
+    <div id="bookings-state" class="state" hidden>
+      <h2 id="bookings-state-title"></h2><p id="bookings-state-text"></p>
+      <button id="retry-list" type="button" class="btn btn-outline" hidden>Try again</button>
+    </div>
+    <template id="booking-template">
+      <article class="booking-item">
+        <time class="date-tile"><span class="tile-month"></span><strong class="tile-day"></strong><span class="tile-year"></span></time>
+        <div class="booking-body">
+          <h2 class="booking-club"></h2>
+          <p class="booking-place"></p>
+          <p class="booking-organizer muted"></p>
+          <p class="booking-purpose"></p>
+        </div>
+        <div class="booking-actions">
+          <a class="edit-link btn btn-outline" href="booking.html">Edit</a>
+          <button class="cancel-link text-link" type="button">Cancel</button>
+        </div>
+      </article>
+    </template>
+
+    <dialog id="cancel-dialog" aria-labelledby="cancel-title" aria-describedby="cancel-summary">
+      <h2 id="cancel-title">Cancel this booking?</h2>
+      <p id="cancel-summary"></p>
+      <p id="cancel-error" class="notice" role="status" aria-live="polite"></p>
+      <form method="dialog" class="dialog-actions">
+        <button class="btn btn-outline" value="keep" autofocus>Keep booking</button>
+        <button class="btn btn-primary" value="cancel">Cancel booking</button>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

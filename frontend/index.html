@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#781836">
+  <title>Meeting room directory | UH Student Center</title>
+  <link rel="icon" href="assets/uh-tab-clear.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/api.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/rooms.js"></script>
+</head>
+<body class="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="UH Student Center home">
+        <img class="brand-emblem" src="assets/uh-emblem.png" alt="">
+        <span class="brand-type"><span class="university">University of Houston</span><strong>Student Center</strong></span>
+      </a>
+      <nav class="navbar" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="booking.html">Book a Room</a>
+        <a href="my-bookings.html">My Bookings</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="home-title">
+      <div class="hero-copy">
+        <h1 id="home-title">Find a <span>meeting room.</span></h1>
+        <p>Compare spaces at the Student Center and reserve one for your club’s next meeting.</p>
+        <a class="btn btn-light" href="#directory">Browse rooms <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-photo">
+        <img src="assets/student-center-south.webp" width="1200" height="763" alt="Glass entrance of UH Student Center South, with students walking across the plaza.">
+        <figcaption><a href="https://www.uh.edu/studentcenters/" aria-label="Visit UH Student Centers">Student Center South</a></figcaption>
+      </figure>
+    </section>
+
+    <section id="directory" class="directory" aria-labelledby="directory-title">
+      <div class="section-bar">
+        <div class="directory-title"><h2 id="directory-title">Room directory</h2><span id="room-count" class="count" aria-live="polite"></span></div>
+        <label class="capacity-filter" for="capacity">Minimum seats
+          <input id="capacity" type="number" min="1" step="1" inputmode="numeric" placeholder="Any" disabled>
+        </label>
+      </div>
+      <div class="directory-columns" aria-hidden="true"><span>Room</span><span>Capacity</span><span>Equipment</span><span>Food policy</span><span></span></div>
+      <div id="room-list" class="room-list"><p class="placeholder" role="status">Loading rooms…</p></div>
+      <div id="directory-state" class="state" hidden>
+        <h3 id="directory-state-title"></h3><p id="directory-state-text"></p>
+        <button id="directory-action" type="button" class="btn btn-outline" hidden></button>
+      </div>
+    </section>
+
+    <template id="room-template">
+      <article class="room-card">
+        <h3 class="room-name"></h3>
+        <span class="room-capacity"></span>
+        <span class="room-equipment"><span class="mobile-label">Equipment</span><span class="equipment-text"></span></span>
+        <span class="room-food"><span class="policy-chip"></span></span>
+        <a class="room-link" href="booking.html">Book room <span aria-hidden="true">→</span></a>
+      </article>
+    </template>
+  </main>
+</body>
+</html>

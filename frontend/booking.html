@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#781836">
+  <title>Book a room | UH Student Center</title>
+  <link rel="icon" href="assets/uh-tab-clear.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/api.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/booking.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="UH Student Center home">
+        <img class="brand-emblem" src="assets/uh-emblem.png" alt="">
+        <span class="brand-type"><span class="university">University of Houston</span><strong>Student Center</strong></span>
+      </a>
+      <nav class="navbar" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="booking.html" aria-current="page">Book a Room</a>
+        <a href="my-bookings.html">My Bookings</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <header class="page-heading">
+      <h1 id="page-title">Book a room</h1>
+      <p id="page-description">Choose a room and a time for your organization. All times are Houston local time.</p>
+    </header>
+
+    <div class="booking-layout">
+      <form id="booking-form" class="form-panel">
+        <fieldset id="form-fields" disabled>
+          <legend>Meeting details</legend>
+          <div class="fields">
+            <div class="field">
+              <label for="room-select">Room</label>
+              <select id="room-select" name="roomId" required><option value="">Choose a room</option></select>
+            </div>
+            <div class="field"><label for="date">Meeting date</label><input id="date" name="date" type="date" required></div>
+            <div class="field-pair">
+              <div class="field"><label for="start-time">Start time</label><input id="start-time" name="startTime" type="time" required></div>
+              <div class="field"><label for="end-time">End time</label><input id="end-time" name="endTime" type="time" required></div>
+            </div>
+          </div>
+          <h2 class="form-subheading">Your organization</h2>
+          <div class="fields">
+            <div class="field"><label for="club-name">Club name</label><input id="club-name" name="clubName" type="text" maxlength="120" placeholder="e.g. Chess Club" required></div>
+            <div class="field"><label for="booked-by">Organizer name <span class="optional">(optional)</span></label><input id="booked-by" name="bookedBy" type="text" maxlength="120" autocomplete="name"></div>
+            <div class="field"><label for="purpose">Meeting purpose <span class="optional">(optional)</span></label><textarea id="purpose" name="purpose" rows="3" maxlength="1000" placeholder="What’s planned for this meeting?"></textarea></div>
+          </div>
+        </fieldset>
+        <p id="form-status" class="notice" role="status" aria-live="polite">Loading booking details…</p>
+        <div class="form-actions">
+          <button id="save-booking" class="btn btn-primary" type="submit" disabled>Confirm booking</button>
+          <a id="form-back" class="text-link" href="index.html#directory">Back to rooms</a>
+          <button id="retry-form" class="text-link" type="button" hidden>Try again</button>
+        </div>
+      </form>
+
+      <aside class="detail-panel" aria-labelledby="details-title">
+        <h2 id="details-title">Room details</h2>
+        <p id="room-hint" class="muted">Choose a room to see its capacity, equipment, and reserved times.</p>
+        <div id="selected-room" hidden>
+          <h3 id="detail-name"></h3>
+          <dl class="detail-list">
+            <div><dt>Capacity</dt><dd id="detail-capacity"></dd></div>
+            <div><dt>Equipment</dt><dd id="detail-equipment"></dd></div>
+            <div><dt>Food policy</dt><dd id="detail-food"></dd></div>
+          </dl>
+          <div class="schedule">
+            <h3 id="schedule-title">Reserved times</h3>
+            <div id="room-schedule" aria-live="polite"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
